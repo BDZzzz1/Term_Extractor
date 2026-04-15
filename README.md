@@ -1,0 +1,195 @@
+# 📚 AI Term Extractor and Glossary Manager
+
+A local-first Gradio application for terminology extraction, glossary management, bilingual alignment, evaluation, and publishing.
+
+## ✨ What This Project Does
+
+This program helps translators, terminology managers, and language researchers turn raw text into structured, editable, and reusable terminology assets.
+
+Core value:
+
+- 🚀 Extract terms with AI (standard, bilingual, and cross-referenced modes)
+- 🗂️ Curate and maintain multiple named glossaries in SQLite
+- 🔎 Search, review history, and evaluate extraction quality
+- 📤 Export results to CSV / JSON / HTML and generate publishable outputs
+
+## 🧩 Main Features
+
+### 1) Standard Extraction
+- Extracts domain-specific terms from source text
+- Supports custom prompts and templates
+- Uses segmentation + concurrent processing for long texts
+- Shows editable results before saving
+
+### 2) Bilingual Extraction
+- Aligns terms from source text to corresponding terms in target text
+- Uses bilingual prompt templates for context-aware matching
+- Supports the same editable workflow as standard extraction
+
+### 3) Cross-Referenced Extraction (Multi-Agent)
+- Runs extraction across multiple providers/models
+- Merges unanimous entries and votes on disputed entries
+- Produces a consolidated glossary with source/vote traceability
+
+### 4) Glossary Management
+- Multiple glossaries (e.g., Main, Medical, Legal)
+- Full table editing with commit workflow
+- Batch replace and delete operations
+- Reset/compact local IDs
+
+### 5) Search, History, Evaluation
+- Full-text-like search across stored terms
+- Extraction history replay and deletion
+- Quality metrics (TP/FP/FN and optional TN-based metrics)
+
+### 6) Export and Publication
+- Export glossary to CSV / JSON
+- Export process/summary HTML outputs
+- Generate standalone publishable glossary pages
+
+## 🏗️ Tech Stack
+
+- **UI:** Gradio
+- **Runtime:** Python
+- **Database:** SQLite (`glossary.db`)
+- **AI API Client:** OpenAI Python client (OpenAI-compatible endpoints)
+- **Data Processing:** pandas
+- **TTS:** gTTS
+- **Image Utilities:** Pillow
+
+## 📁 Project Structure
+
+```text
+Term_Extractor/
+├─ app.py                         # Main application logic + UI wiring
+├─ requirement.txt                # Python dependencies
+└─ README.md                      # Readme
+```
+
+## ⚙️ Requirements
+
+- Python 3.10+ recommended
+- Internet access for model APIs and gTTS
+- API key(s) for one or more providers:
+  - DeepSeek
+  - Mistral
+  - OpenRouter
+
+## 🚀 Quick Start
+
+### 1) Create a virtual environment (recommended)
+
+```bash
+python -m venv .venv
+```
+
+Activate:
+
+- **Windows (PowerShell):**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+- **macOS/Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 2) Install dependencies
+
+```bash
+pip install -r requirement.txt
+```
+
+### 3) Run the app
+
+```bash
+python app.py
+```
+
+By default, the app launches locally (configured with `server_name="127.0.0.1"`).
+
+## 🧠 Typical Workflow
+
+1. Open **API Settings** and configure provider key/model.
+2. Choose extraction mode:
+   - Standard
+   - Bilingual
+   - Cross-Referenced
+3. Paste source text (and target text for bilingual mode).
+4. Run extraction and review the editable result table.
+5. Save to a selected glossary.
+6. Manage and refine glossary data in the Glossary tab.
+7. Export or publish outputs as needed.
+
+## 🗄️ Database Overview
+
+The app initializes and migrates SQLite schema automatically at startup.
+
+Main tables:
+
+- `glossaries` — glossary metadata (name, created time)
+- `glossary` — terminology rows (term, translation, definition, context, etc.)
+- `extraction_history` — extraction audit trail
+- `settings` — key/value app and API settings
+- `api_models` — preferred model per provider
+
+## 🔐 Notes on API Compatibility
+
+The app uses provider-aware request construction:
+
+- For GPT/DeepSeek-like models, it may include JSON response formatting hints.
+- For other models (e.g., many Mistral endpoints), it omits unsupported arguments to avoid request errors.
+
+This behavior is intentionally coded to reduce provider-specific failures.
+
+## 🧪 Testing and Quality
+
+The technical specification defines:
+
+- Performance targets for extraction/search/commit workflows
+- Testing requirements (unit/integration/E2E)
+- Coverage target guidance (80% minimum)
+
+See:
+- `TECHNICAL_SPECIFICATION.md`
+- `TECHNICAL_SPECIFICATION.html`
+
+## 🛠️ Troubleshooting
+
+### App won’t start or local page fails
+
+- Ensure dependencies are installed correctly.
+- Ensure no firewall/proxy blocks localhost.
+- If using a system proxy/VPN, consider excluding localhost:
+  - `NO_PROXY=localhost,127.0.0.1`
+
+### API extraction returns errors
+
+- Verify provider key and model name.
+- Confirm selected provider endpoint is reachable.
+- Try a smaller text sample first.
+
+### CSV import fails
+
+- Ensure required columns exist and encoding is UTF-8.
+- Use the template file generated by the app when possible.
+
+### PNG graph export in technical HTML
+
+- Use latest project files.
+- If browser caching causes issues, force refresh (`Ctrl+F5`).
+
+## 👤 Author
+
+**Jiajun WU**
+
+## 📄 License
+
+This project is licensed under the **GNU General Public License v3.0 (GPLv3)**.
+
+You may use, modify, and redistribute under GPLv3 terms.
+
+---
